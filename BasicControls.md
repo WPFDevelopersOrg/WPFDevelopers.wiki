@@ -461,3 +461,12 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
          <Rectangle Fill="Pink" Grid.Column="2"/>
  </Grid>
 ~~~
+
+### MessageBox
+~~~C#
+MessageBox.Show("文件删除成功。", "消息", MessageBoxButton.OK, MessageBoxImage.Information);
+MessageBox.Show("当前文件不存在！", "警告", MessageBoxImage.Warning);
+MessageBox.Show("当前文件不存在。", "错误", MessageBoxImage.Error);
+MessageBox.Show("当前文件不存在,是否继续?", "询问", MessageBoxButton.OKCancel, MessageBoxImage.Question);
+~~~
+
