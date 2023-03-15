@@ -352,3 +352,23 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
     </TabControl>
 </UniformGrid>
 ~~~
+
+### GridSplitter
+
+~~~xml
+<Grid Margin="0,10">
+      <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+         <Rectangle Fill="AliceBlue" Grid.Column="0"/>
+          <GridSplitter Grid.Column="1"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Stretch"
+              ShowsPreview="True"
+              Width="5"
+              />
+         <Rectangle Fill="Pink" Grid.Column="2"/>
+ </Grid>
+~~~
