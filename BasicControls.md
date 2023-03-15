@@ -1,3 +1,92 @@
+### Model
+~~~C#
+ public class UserModel : ViewModelBase
+    {
+        private bool _isChecked;
+
+        public bool IsChecked
+        {
+            get => _isChecked;
+            set
+            {
+                _isChecked = value;
+                NotifyPropertyChange("IsChecked");
+            }
+        }
+
+        public DateTime Date { get; set; }
+        public string Name { get; set; }
+        public string Address { get; set; }
+        public List<UserModel> Children { get; set; }
+    }
+~~~
+
+### DataSource
+~~~C#
+        #region DataSource
+        public ObservableCollection<UserModel> UserCollection
+        {
+            get { return (ObservableCollection<UserModel>)GetValue(UserCollectionProperty); }
+            set { SetValue(UserCollectionProperty, value); }
+        }
+
+        public static readonly DependencyProperty UserCollectionProperty =
+            DependencyProperty.Register("UserCollection", typeof(ObservableCollection<UserModel>), typeof(MainView), new PropertyMetadata(null));
+
+
+        public bool AllSelected
+        {
+            get { return (bool)GetValue(AllSelectedProperty); }
+            set { SetValue(AllSelectedProperty, value); }
+        }
+
+        public static readonly DependencyProperty AllSelectedProperty =
+            DependencyProperty.Register("AllSelected", typeof(bool), typeof(MainView), new PropertyMetadata(AllSelectedChangedCallback));
+
+        private static void AllSelectedChangedCallback(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var view = d as MainView;
+            var isChecked = (bool)e.NewValue;
+            if ((bool)e.NewValue)
+                view.UserCollection.ToList().ForEach(y => y.IsChecked = isChecked);
+            else
+                view.UserCollection.ToList().ForEach(y => y.IsChecked = isChecked);
+        }
+
+        #endregion
+
+        public MainView()
+        {
+            InitializeComponent();
+            this.Loaded += MainView_Loaded;
+        }
+
+        private void MainView_Loaded(object sender, RoutedEventArgs e)
+        {
+            var time = DateTime.Now;
+            UserCollection = new ObservableCollection<UserModel>();
+            for (int i = 0; i < 4; i++)
+            {
+                UserCollection.Add(new UserModel
+                {
+                    Date = time,
+                    Name = "WPFDevelopers",
+                    Address = "No. 189, Grove St, Los Angeles",
+                    Children = new System.Collections.Generic.List<UserModel>()
+                    {
+                         new UserModel { Name = "WPFDevelopers1.1" },
+                         new UserModel { Name = "WPFDevelopers1.2" },
+                         new UserModel { Name = "WPFDevelopers1.3" },
+                         new UserModel { Name = "WPFDevelopers1.4" },
+                         new UserModel { Name = "WPFDevelopers1.5" },
+                         new UserModel { Name = "WPFDevelopers1.6" },
+                    }
+                });
+                time = time.AddDays(2);
+            }
+        }
+~~~
+
 ### ContextMenu
 
 ~~~xml
@@ -157,7 +246,7 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
     <TabControl Margin="0,10">
     <TabItem Header="Mode 1">
         <DataGrid AutoGenerateColumns="False" HeadersVisibility="All" RowHeaderWidth="40"
-                          ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=local:Window}}"
+                          ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=Window}}"
                           Margin="0,10">
             <DataGrid.RowHeaderTemplate>
                 <DataTemplate>
@@ -173,13 +262,13 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
     </TabItem>
     <TabItem Header="Mode 2">
         <DataGrid AutoGenerateColumns="False" 
-                          ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=local:Window}}"
+                          ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=Window}}"
                           Margin="0,10">
             <DataGrid.Columns>
                 <DataGridTemplateColumn CanUserResize="False">
                     <DataGridTemplateColumn.HeaderTemplate>
                         <DataTemplate>
-                            <CheckBox IsChecked="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=local:Window}, Path=AllSelected}" />
+                            <CheckBox IsChecked="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}, Path=AllSelected}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.HeaderTemplate>
                     <DataGridTemplateColumn.CellTemplate>
@@ -196,7 +285,7 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
     </TabItem>
     <TabItem Header="Mode 3">
         <DataGrid Margin="0,10"
-                          ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=local:Window}}">
+                          ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=Window}}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Date" Binding="{Binding Date}" />
                 <DataGridTextColumn Header="Name" Binding="{Binding Name}" IsReadOnly="True"/>
@@ -210,7 +299,7 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
 ### ListBox
 
 ~~~xml
-<ListBox ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=local:Window}}">
+<ListBox ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=Window}}">
     <ListBox.ItemTemplate>
         <DataTemplate>
             <UniformGrid Columns="3">
@@ -226,7 +315,7 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
 ### ListView
 
 ~~~xml
-<ListView ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=local:Window}}">
+<ListView ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=Window}}">
     <ListView.View>
         <GridView>
             <GridViewColumn Header="Date" DisplayMemberBinding="{Binding Date}" />
@@ -239,7 +328,7 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
 ### TreeView
 
 ~~~xml
-<TreeView ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=local:Window}}">
+<TreeView ItemsSource="{Binding UserCollection,RelativeSource={RelativeSource AncestorType=Window}}">
     <TreeView.ItemTemplate>
         <HierarchicalDataTemplate ItemsSource="{Binding Children}">
             <Border>
