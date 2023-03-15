@@ -1,5 +1,5 @@
 
-### 1）xaml  
+### 1）Xaml  
 ~~~xml
 <Grid>
     <Grid.ColumnDefinitions>
