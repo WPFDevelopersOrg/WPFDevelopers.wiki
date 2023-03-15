@@ -1,5 +1,5 @@
-### DrawerMenu
-1）xaml  
+
+### 1）xaml  
 ~~~xml
 <Grid>
     <Grid.ColumnDefinitions>
@@ -45,7 +45,7 @@
     </wpfdev:DrawerMenu>
 </Grid>
 ~~~
-2）CSharp  
+### 2）CSharp  
 ~~~C#
     public partial class DrawerMenuExample : UserControl
     {
