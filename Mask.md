@@ -1,3 +1,5 @@
+### Control Add Mask
+1) Set Mask.Child.
 ```xml
             <Border Background="LawnGreen" Height="200"
                     wd:Mask.IsShow="true"
@@ -12,4 +14,14 @@
                         VerticalAlignment="Center" 
                         HorizontalAlignment="Center"/>
             </Border>
+```
+
+### Window Show Add Mask
+```C#
+new Window1().MaskShow();
+```
+
+### Window ShowDialog Add Mask
+```C#
+new Window1().MaskShowDialog();
 ```
