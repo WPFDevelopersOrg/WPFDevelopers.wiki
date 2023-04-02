@@ -1,4 +1,4 @@
-### 1）CSharp  
+### CSharp  
 
 ~~~C#
 Application.Current.Dispatcher.Invoke(new Action(delegate
