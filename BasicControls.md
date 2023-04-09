@@ -161,7 +161,12 @@
 ~~~
 
 ### TextBox
-
+1.1.0.1-preview5 Revise
+~~~xml
+<TextBox Margin="10,0" 
+         wpfdev:ElementHelper.Watermark="TextBox"/>
+~~~
+1.1.0.1-preview5 Before
 ~~~xml
     <WrapPanel Margin="0,10">
          <TextBox />
@@ -172,7 +177,17 @@
 ~~~
 
 ### PasswordBox
-
+1.1.0.1-preview5 Revise
+~~~xml
+    <WrapPanel Margin="0,10">
+          <PasswordBox Margin="10,0" wpfdev:ElementHelper.Watermark="PasswordBox"/>
+          <PasswordBox x:Name="myPasswordBox"
+                       wpfdev:PasswordBoxHelper.IsMonitoring="True" 
+                       Margin="10,0"
+                       wpfdev:ElementHelper.Watermark="PasswordBox"/>
+    </WrapPanel>
+~~~
+1.1.0.1-preview5 Before
 ~~~xml
     <WrapPanel Margin="0,10">
           <PasswordBox />
@@ -190,7 +205,20 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
 ~~~
 
 ### ComboBox
-
+1.1.0.1-preview5 Revise
+~~~xml
+    <WrapPanel Margin="0,10">
+         <ComboBox Width="200" IsEditable="True"
+                   wpfdev:ElementHelper.Watermark="ComboBox">
+            <ComboBoxItem>Option 1</ComboBoxItem>
+            <ComboBoxItem>Option 2</ComboBoxItem>
+            <ComboBoxItem>Option 3</ComboBoxItem>
+            <ComboBoxItem>Option 4</ComboBoxItem>
+            <ComboBoxItem>Option 5</ComboBoxItem>
+         </ComboBox>
+    </WrapPanel>
+~~~
+1.1.0.1-preview5 Before
 ~~~xml
     <WrapPanel Margin="0,10">
          <ComboBox Width="200" IsEditable="True">
@@ -204,7 +232,14 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
 ~~~
 
 ### ToggleButton
-
+1.1.0.1-preview5 Revise
+~~~xml
+    <WrapPanel Margin="0,10">
+         <ToggleButton Content="IsOpen"/>
+         <ToggleButton Margin="10,0" IsChecked="True" Content="启用" Padding="10,0"/>        
+    </WrapPanel>
+~~~
+1.1.0.1-preview5 Before
 ~~~xml
     <WrapPanel Margin="0,10">
          <ToggleButton/>
@@ -213,7 +248,20 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
 ~~~
 
 ### DatePicker
-
+1.1.0.1-preview5 Revise
+~~~xml
+    <WrapPanel Margin="0,10">
+          <DatePicker Width="200" wpfdev:DatePickerHelper.Watermark="日期 yyyy/MM/dd"/>
+          <DatePicker Width="200" SelectedDateFormat="Long" Margin="10,0"
+                      wpfdev:DatePickerHelper.Watermark="DatePicker"/> 
+          <DatePicker Width="200" wpfdev:DatePickerHelper.Watermark="{x:Null}">
+                            <DatePicker.BlackoutDates>
+                                <CalendarDateRange Start="2023-03-31" End="2023-04-07" />
+                            </DatePicker.BlackoutDates>
+          </DatePicker>    
+    </WrapPanel>
+~~~
+1.1.0.1-preview5 Before
 ~~~xml
     <WrapPanel Margin="0,10">
           <DatePicker Width="200"/>
