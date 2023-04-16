@@ -1,3 +1,5 @@
+
+1）Xaml
 ~~~xml
 <Grid>
             <Grid.RowDefinitions>
@@ -38,7 +40,7 @@
             </UniformGrid>
         </Grid>
 ~~~
-
+2）CSharp
 ~~~C#
         private void Button_Click(object sender, System.Windows.RoutedEventArgs e)
         {
