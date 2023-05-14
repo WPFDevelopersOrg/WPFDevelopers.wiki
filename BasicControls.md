@@ -265,7 +265,7 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
 1.1.0.1-preview5 Revise
 ~~~xml
     <WrapPanel Margin="0,10">
-          <DatePicker Width="200" wpfdev:DatePickerHelper.Watermark="日期 yyyy/MM/dd"/>
+          <DatePicker Width="200" wd:DatePickerHelper.Watermark="日期 yyyy/MM/dd"/>
           <DatePicker Width="200" SelectedDateFormat="Long" Margin="10,0"
                       wd:DatePickerHelper.Watermark="DatePicker"/> 
           <DatePicker Width="200" wd:DatePickerHelper.Watermark="{x:Null}">
@@ -297,7 +297,7 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
 ~~~xml
     <WrapPanel Margin="0,10">
           <ProgressBar Width="200" Value="50"/>
-          <ProgressBar Width="200" Margin="10,0"  Value="80" wpfdev:ElementHelper.IsStripe="True"/>
+          <ProgressBar Width="200" Margin="10,0"  Value="80" wd:ElementHelper.IsStripe="True"/>
           <ProgressBar Width="200" Margin="10,0" IsIndeterminate="True" Value="10"/>  
     </WrapPanel>
 ~~~
