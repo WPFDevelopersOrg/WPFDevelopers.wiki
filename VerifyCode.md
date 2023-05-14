@@ -5,16 +5,16 @@
         <RowDefinition Height="auto"/>
         <RowDefinition/>
     </Grid.RowDefinitions>
-    <Button Style="{StaticResource SuccessPrimaryButton}" 
+    <Button Style="{StaticResource WD.SuccessPrimaryButton}" 
             VerticalAlignment="Center"
             HorizontalAlignment="Center"
             Click="Button_Click"
             Content="获取"/>
     <UniformGrid Rows="2" Columns="2" Grid.Row="1">
-        <wpfdev:VerifyCode Foreground="LimeGreen" Name="VerifyCode1"/>
-        <wpfdev:VerifyCode Foreground="Red" Name="VerifyCode2"/>
-        <wpfdev:VerifyCode Foreground="DodgerBlue" Name="VerifyCode3"/>
-        <wpfdev:VerifyCode Foreground="HotPink" Name="VerifyCode4"/>
+        <wd:VerifyCode Foreground="LimeGreen" Name="VerifyCode1"/>
+        <wd:VerifyCode Foreground="Red" Name="VerifyCode2"/>
+        <wd:VerifyCode Foreground="DodgerBlue" Name="VerifyCode3"/>
+        <wd:VerifyCode Foreground="HotPink" Name="VerifyCode4"/>
     </UniformGrid>
   </Grid>
 ~~~
