@@ -104,8 +104,8 @@
     <MenuItem Header="MenuItem 1">
         <MenuItem Header="MenuItem 1.1">
             <MenuItem.Icon>
-                <Path Data="{DynamicResource PathWarning}" 
-                              Fill="{DynamicResource PrimaryNormalSolidColorBrush}"
+                <Path Data="{StaticResource WD.WarningGeometry}" 
+                              Fill="{DynamicResource WD.PrimaryNormalSolidColorBrush}"
                               Stretch="Uniform" Height="20" Width="20"/>
             </MenuItem.Icon>
             <MenuItem Header="MenuItem 1.1.1">
@@ -129,16 +129,31 @@
 ### Button
 
 ~~~xml
-    <WrapPanel Margin="0,10">
-        <Button Content="Default"/>
-        <Button Content="Default" Margin="10,0" Style="{DynamicResource PrimaryButton}"/>
-        <Button Content="Success" Style="{DynamicResource SuccessDefaultButton}"/>
-        <Button Content="Success" Margin="10,0" Style="{DynamicResource SuccessPrimaryButton}"/>
-        <Button Content="Warning" Style="{DynamicResource WarningDefaultButton}"/>
-        <Button Content="Warning" Margin="10,0" Style="{DynamicResource WarningPrimaryButton}"/>
-        <Button Content="Danger" Style="{DynamicResource DangerDefaultButton}"/>
-        <Button Content="Danger" Margin="10,0" Style="{DynamicResource DangerPrimaryButton}"/>
-    </WrapPanel>
+<TextBlock Text="Button" FontSize="20" Margin="0,20,0,0"/>
+                    <WrapPanel Margin="0,10">
+                        <Button Content="Default"/>
+                        <Button Content="Default" Margin="10,0" IsEnabled="False"/>
+                        <Button Content="Default" Style="{DynamicResource WD.PrimaryButton}"/>
+                        <Button Content="Default" Style="{DynamicResource WD.PrimaryButton}" Margin="10,0" IsEnabled="False"/>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,10">
+                        <Button Content="Success" Style="{DynamicResource WD.SuccessDefaultButton}"/>
+                        <Button Content="Success" Margin="10,0" IsEnabled="False" Style="{DynamicResource WD.SuccessDefaultButton}"/>
+                        <Button Content="Success" Style="{DynamicResource WD.SuccessPrimaryButton}"/>
+                        <Button Content="Success" Style="{DynamicResource WD.SuccessPrimaryButton}" Margin="10,0" IsEnabled="False"/>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,10">
+                        <Button Content="Warning" Style="{DynamicResource WD.WarningDefaultButton}"/>
+                        <Button Content="Warning" Margin="10,0" IsEnabled="False" Style="{DynamicResource WD.WarningDefaultButton}"/>
+                        <Button Content="Warning" Style="{DynamicResource WD.WarningPrimaryButton}"/>
+                        <Button Content="Warning" Style="{DynamicResource WD.WarningPrimaryButton}" Margin="10,0" IsEnabled="False"/>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,10">
+                        <Button Content="Danger" Style="{DynamicResource WD.DangerDefaultButton}"/>
+                        <Button Content="Danger" Margin="10,0" IsEnabled="False" Style="{DynamicResource WD.DangerDefaultButton}"/>
+                        <Button Content="Danger" Style="{DynamicResource WD.DangerPrimaryButton}"/>
+                        <Button Content="Danger" Style="{DynamicResource WD.DangerPrimaryButton}" Margin="10,0" IsEnabled="False"/>
+                    </WrapPanel>
 ~~~
 
 ### RadioButton 
@@ -164,15 +179,15 @@
 1.1.0.1-preview5 Revise
 ~~~xml
 <TextBox Margin="10,0" 
-         wpfdev:ElementHelper.Watermark="TextBox"/>
+         wd:ElementHelper.Watermark="TextBox"/>
 ~~~
 1.1.0.1-preview5 Before
 ~~~xml
     <WrapPanel Margin="0,10">
          <TextBox />
          <TextBox Margin="10,0" 
-         wpfdev:ElementHelper.IsWatermark="True" 
-         wpfdev:ElementHelper.Watermark="请输入内容"/>
+         wd:ElementHelper.IsWatermark="True" 
+         wd:ElementHelper.Watermark="请输入内容"/>
     </WrapPanel>
 ~~~
 
@@ -180,23 +195,22 @@
 1.1.0.1-preview5 Revise
 ~~~xml
     <WrapPanel Margin="0,10">
-          <PasswordBox Margin="10,0" wpfdev:ElementHelper.Watermark="PasswordBox"/>
+          <PasswordBox Margin="10,0" wd:ElementHelper.Watermark="PasswordBox"/>
           <PasswordBox x:Name="myPasswordBox"
-                       wpfdev:PasswordBoxHelper.IsMonitoring="True" 
+                       wd:PasswordBoxHelper.IsMonitoring="True" 
                        Margin="10,0"
-                       wpfdev:ElementHelper.Watermark="PasswordBox"/>
+                       wd:ElementHelper.Watermark="PasswordBox"/>
     </WrapPanel>
 ~~~
 1.1.0.1-preview5 Before
 ~~~xml
     <WrapPanel Margin="0,10">
           <PasswordBox />
-          <PasswordBox Margin="10,0" wpfdev:ElementHelper.IsWatermark="true" wpfdev:ElementHelper.Watermark="请输入密码"/>
+          <PasswordBox Margin="10,0" wd:ElementHelper.Watermark="请输入密码"/>
           <PasswordBox x:Name="myPasswordBox"
-                       wpfdev:PasswordBoxHelper.IsMonitoring="True" 
-                       Margin="10,0"
-                       wpfdev:ElementHelper.IsWatermark="True"
-                       wpfdev:ElementHelper.Watermark="请输入密码"/>
+                       wd:PasswordBoxHelper.IsMonitoring="True" 
+                       Margin="10,0" 
+                       wd:ElementHelper.Watermark="请输入密码"/>
     </WrapPanel>
 ~~~
 CSharp 
@@ -209,7 +223,7 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
 ~~~xml
     <WrapPanel Margin="0,10">
          <ComboBox Width="200" IsEditable="True"
-                   wpfdev:ElementHelper.Watermark="ComboBox">
+                   wd:ElementHelper.Watermark="ComboBox">
             <ComboBoxItem>Option 1</ComboBoxItem>
             <ComboBoxItem>Option 2</ComboBoxItem>
             <ComboBoxItem>Option 3</ComboBoxItem>
@@ -253,8 +267,8 @@ myPasswordBox.Password = "WPFDevelopers.Minimal";
     <WrapPanel Margin="0,10">
           <DatePicker Width="200" wpfdev:DatePickerHelper.Watermark="日期 yyyy/MM/dd"/>
           <DatePicker Width="200" SelectedDateFormat="Long" Margin="10,0"
-                      wpfdev:DatePickerHelper.Watermark="DatePicker"/> 
-          <DatePicker Width="200" wpfdev:DatePickerHelper.Watermark="{x:Null}">
+                      wd:DatePickerHelper.Watermark="DatePicker"/> 
+          <DatePicker Width="200" wd:DatePickerHelper.Watermark="{x:Null}">
                             <DatePicker.BlackoutDates>
                                 <CalendarDateRange Start="2023-03-31" End="2023-04-07" />
                             </DatePicker.BlackoutDates>
