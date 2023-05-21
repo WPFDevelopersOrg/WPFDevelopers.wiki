@@ -24,7 +24,7 @@
   <Button Name="btnLoadingTask" Content="LoadingTask" Click="LoadingTask_Click" 
           Style="{DynamicResource SuccessPrimaryButton}" Margin="10,0"/>
   <Button Name="btnLoading" Click="BtnLoading_Click" Content="AddLoading"
-          wpfdev:Loading.Child="{x:Static wpfdev:NormalLoading.Default}"
+          wd:Loading.Child="{x:Static wpfdev:NormalLoading.Default}"
           Style="{DynamicResource WarningPrimaryButton}"/>
   <Button Name="btnOffTask" Click="BtnOffTask_Click" 
           Margin="10,0" Content="Off Task"
