@@ -13,7 +13,7 @@
 
 ```xml
  <Image Source="pack://application:,,,/WPFDevelopers.Samples;component/Images/Breathe/0.jpg"
-        wd:Loading.Child="{x:Static wd:NormalLoading.Default}"
+        wd:Loading.LoadingType="Normal"
         wd:Loading.IsShow="{Binding ElementName=MyCheckBox,Path=IsChecked}"/>
 ```
 ### BasicControl Show Loading
@@ -24,7 +24,7 @@
   <Button Name="btnLoadingTask" Content="LoadingTask" Click="LoadingTask_Click" 
           Style="{DynamicResource SuccessPrimaryButton}" Margin="10,0"/>
   <Button Name="btnLoading" Click="BtnLoading_Click" Content="AddLoading"
-          wd:Loading.Child="{x:Static wpfdev:NormalLoading.Default}"
+          wd:Loading.LoadingType="Normal"
           Style="{DynamicResource WarningPrimaryButton}"/>
   <Button Name="btnOffTask" Click="BtnOffTask_Click" 
           Margin="10,0" Content="Off Task"
