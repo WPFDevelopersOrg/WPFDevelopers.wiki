@@ -74,7 +74,7 @@ private void CloseButton_Click(object sender, RoutedEventArgs e)
 }
 ~~~
 
-###  ToolWindow and `NoChrome="True"`
+###  ToolWindow 
 1）Xaml 
 
 ~~~xml
