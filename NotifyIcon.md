@@ -33,7 +33,7 @@ private void Quit_Click(object sender, RoutedEventArgs e)
 
         private void SendMessage_Click(object sender, RoutedEventArgs e)
         {
-            NotifyIcon.ShowBalloonTip("Message", " Welcome to WPFDevelopers.Minimal ",NotifyIconInfoType.None);
+            NotifyIcon.ShowBalloonTip("Message", " Welcome to WPFDevelopers",NotifyIconInfoType.None);
         }
 
         private void Twink_Click(object sender, RoutedEventArgs e)
