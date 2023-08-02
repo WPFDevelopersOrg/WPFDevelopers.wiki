@@ -16,9 +16,10 @@ public partial class MainWindow
 
 ~~~xml
 + <wd:Window
-+    xmlns:wd="https://github.com/WPFDevelopersOrg/WPFDevelopers"
-    BorderBrush="{StaticResource WD.DangerSolidColorBrush}"
-    BorderThickness="1"
++   xmlns:wd="https://github.com/WPFDevelopersOrg/WPFDevelopers"
++   BorderBrush="{StaticResource WD.DangerSolidColorBrush}"
++   BorderThickness="1"
++   TitleBackground="{StaticResource WD.DangerSolidColorBrush}"
 +    NoChrome="True"
 +    TitleHeight="30">
 +    <wd:Window.TitleBar>
@@ -28,10 +29,6 @@ public partial class MainWindow
 +                <ColumnDefinition Width="*" />
 +                <ColumnDefinition Width="Auto" MinWidth="30" />
 +            </Grid.ColumnDefinitions>
-+            <Rectangle
-+                Grid.ColumnSpan="3"
-+                Fill="{StaticResource WD.DangerSolidColorBrush}"
-+                IsHitTestVisible="False" />
 +            <TextBlock
 +                Margin="10,0"
 +                VerticalAlignment="Center"
@@ -45,14 +42,13 @@ public partial class MainWindow
 +                Height="30"
 +                HorizontalAlignment="Right"
 +                Click="CloseButton_Click"
-+                Style="{StaticResource WD.WindowButtonStyle}"
++                Style="{StaticResource WD.NormalButton}"
 +                ToolTip="关闭">
-+                <Path
-+                    Width="10"
-+                    Height="10"
-+                    Data="{StaticResource WD.WindowCloseGeometry}"
-+                    Fill="{StaticResource WD.WindowForegroundColorBrush}"
-+                    Stretch="UniformToFill" />
++                  <wd:PathIcon
++                     Width="10"
++                     Height="10"
++                     Foreground="{DynamicResource WD.WindowForegroundColorBrush}"
++                     Kind="WindowClose" />
 +            </Button>
 +        </Grid>
 +    </wd:Window.TitleBar>
