@@ -18,6 +18,8 @@
                 <Button
                     wd:Badge.IsShow="{Binding ElementName=MyBadgeToggleButton, Path=IsChecked}"
                     wd:Badge.Text="new"
+                    wd:Badge.HorizontalOffset="-20"
+                    wd:Badge.VerticalOffset="8"
                     Content="Default"
                     Style="{DynamicResource WD.PrimaryButton}" />
                 <Button
