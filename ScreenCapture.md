@@ -22,20 +22,26 @@ private void ScreenCapturer_SnapCompleted(CroppedBitmap bitmap)
 
 ## Introduce resources to the current page
 ~~~xml
-<Window.Resources>
+<Window>
+  <Window.Resources>
        <ResourceDictionary.MergedDictionaries>
            <ResourceDictionary Source="pack://application:,,,/WPFDevelopers;component/Themes/Light.Blue.xaml"/>
            <!--需要注意 wd:Resources 必须在配色主题后，Theme="Dark" 为黑色皮肤-->
            <wd:Resources Theme="Light"/>
            <ResourceDictionary Source="pack://application:,,,/WPFDevelopers;component/Themes/Theme.xaml"/>
        </ResourceDictionary.MergedDictionaries>
-</Window.Resources>
+  </Window.Resources>
+  <Button Content="ScreenCapture" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Button_Click" Margin="0,10"/>
+</Window>
 ~~~
 ## Send its own Resources when showing the ScreenCapture control.
 ~~~C#
- Dispatcher.Invoke(new Action(delegate
- {
-    ScreenCapture screenCapturer = new ScreenCapture(resources: this.Resources);
-    screenCapturer.Capture();
- }));
+private void Button_Click(object sender, RoutedEventArgs e)
+{
+  Dispatcher.Invoke(new Action(delegate
+  {
+     ScreenCapture screenCapturer = new ScreenCapture(resources: this.Resources);
+     screenCapturer.Capture();
+  }));
+}
 ~~~
