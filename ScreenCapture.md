@@ -21,7 +21,7 @@ private void ScreenCapturer_SnapCompleted(CroppedBitmap bitmap)
 [When the loaded resource dictionary cannot be written in App.xaml, ScreenCapture and ScreenCut cannot be used normally when written in Window.Resources.](https://github.com/WPFDevelopersOrg/WPFDevelopers/issues/68)
 
 ## Introduce resources to the current page
-~~~
+~~~xml
 <Window.Resources>
        <ResourceDictionary.MergedDictionaries>
            <ResourceDictionary Source="pack://application:,,,/WPFDevelopers;component/Themes/Light.Blue.xaml"/>
