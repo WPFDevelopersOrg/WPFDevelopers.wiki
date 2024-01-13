@@ -1,3 +1,20 @@
+### [If you are concerned about memory usage, please use the following methodsissues 77](https://github.com/WPFDevelopersOrg/WPFDevelopers/issues/77)
+~~~C#
+       var screenCaptureExt = new ScreenCaptureExt();
+       screenCaptureExt.SnapCanceled += ScreenCaptureExt_SnapCanceled;
+       screenCaptureExt.SnapCompleted += ScreenCaptureExt_SnapCompleted;
+
+        private void ScreenCaptureExt_SnapCompleted(System.Windows.Media.Imaging.BitmapSource bitmap)
+        {
+           //Completed
+        }
+
+        private void ScreenCaptureExt_SnapCanceled()
+        {
+           //Canceled
+        }
+~~~
+
 ### CSharp  
 
 ~~~C#
