@@ -36,20 +36,42 @@ private void ScreenCapturer_SnapCompleted(CroppedBitmap bitmap)
 }
 ~~~
 [When the loaded resource dictionary cannot be written in App.xaml, ScreenCapture and ScreenCut cannot be used normally when written in Window.Resources.](https://github.com/WPFDevelopersOrg/WPFDevelopers/issues/68)
-
+# Solution 1
 ## Introduce resources to the current page
 ~~~xml
-<Window>
-  <Window.Resources>
-       <ResourceDictionary.MergedDictionaries>
-           <ResourceDictionary Source="pack://application:,,,/WPFDevelopers;component/Themes/Light.Blue.xaml"/>
-           <!--需要注意 wd:Resources 必须在配色主题后，Theme="Dark" 为黑色皮肤-->
-           <wd:Resources Theme="Light"/>
-           <ResourceDictionary Source="pack://application:,,,/WPFDevelopers;component/Themes/Theme.xaml"/>
-       </ResourceDictionary.MergedDictionaries>
-  </Window.Resources>
-  <Button Content="ScreenCapture" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Button_Click" Margin="0,10"/>
+<Window
+    x:Class="WpfScreenCapture.ScreenCaptureWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:WpfScreenCapture"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:wd="https://github.com/WPFDevelopersOrg/WPFDevelopers"
+    Title="Window1"
+    Width="800"
+    Height="450"
+    mc:Ignorable="d">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WPFDevelopers;component/Themes/Light.Blue.xaml" />
+                <!-- 需要注意 wd:Resources 必须在配色主题后，Theme="Dark" 为黑色皮肤 -->
+                <wd:Resources Theme="Light" />
+                <ResourceDictionary Source="pack://application:,,,/WPFDevelopers;component/Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Button
+        Margin="0,10"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Top"
+        Click="Button_Click"
+        Content="ScreenCapture" />
+    
 </Window>
+
 ~~~
 ## Send its own Resources when showing the ScreenCapture control.
 ~~~C#
@@ -60,5 +82,16 @@ private void Button_Click(object sender, RoutedEventArgs e)
      ScreenCapture screenCapturer = new ScreenCapture(resources: this.Resources);
      screenCapturer.Capture();
   }));
+}
+~~~
+
+# Solution 2
+### Start ScreenCapture in process mode
+~~~C#
+private void Button_Click(object sender, RoutedEventArgs e)
+{
+  ScreenCaptureExt screenCaptureExt = new ScreenCaptureExt();
+  screenCaptureExt.SnapCanceled += ScreenCaptureExt_SnapCanceled;
+  screenCaptureExt.SnapCompleted += ScreenCaptureExt_SnapCompleted;
 }
 ~~~
