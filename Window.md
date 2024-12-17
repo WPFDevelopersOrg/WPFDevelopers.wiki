@@ -11,6 +11,19 @@ ws:Window x:Class="WpfApp.MainWindow"
 public partial class MainWindow 
 ~~~
 
+
+###  TitleBarMode = Normal
+1）Xaml 
+```xml
+TitleBarMode="Normal"
+```
+
+###  TitleBarMode = HighTitleBar
+1）Xaml 
+```xml
+TitleBarMode="HighTitleBar"
+```
+
 ###  NoChromeWindow
 1）Xaml 
 
